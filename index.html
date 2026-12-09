@@ -1,306 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <title>Pedro Organiza — Music Library Intelligence</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description"
-    content="Pedro Organiza is a deterministic, non-destructive music library manager designed for large collections. Analyze, deduplicate, and reorganize your music safely with preview-first workflows." />
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
-
-<body>
-
-  <div class="app-root" style="flex-direction: column;">
-
-    <!-- ================= HERO ================= -->
-
-    <header style="
-      padding: 48px 32px;
-      border-bottom: 1px solid var(--color-border);
-      background: var(--color-bg-secondary);
-      display: flex;
-      gap: 32px;
-      align-items: center;
-    ">
-      <img src="assets/logo.png" alt="Pedro Organiza" style="width: 96px; height: 96px;" />
-
-      <div>
-        <h1 style="margin: 0 0 8px 0;">Pedro Organiza</h1>
-        <p style="margin: 0; color: var(--color-text-secondary); max-width: 720px;">
-          A deterministic, non-destructive music library intelligence engine for large, messy, real-world collections.
-        </p>
-        <p style="margin-top:8px; color: var(--color-accent-yellow); font-weight:600;">
-          Built for collectors who fear data loss.
-        </p>
-        <p style="margin: 0; color: var(--color-text-secondary); max-width: 720px;">
-          Pedro is ideal for collectors, archivists, DJs, audiophiles, and anyone whose library has outgrown traditional players.
-        </p>
-        <p style="margin: 8px 0 0 0; color: var(--color-text-secondary);">
-          Now featuring deterministic duplicate intelligence and preview-first restructuring workflows.
-        </p>
-      </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pedro Organiza is a deterministic, preview-first music library organizer that keeps you in control."
+    />
+    <title>Pedro Organiza — Your library. Your rules.</title>
+    <link rel="icon" href="assets/logo_web.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="languages.css" />
+    <link rel="stylesheet" href="releases.css" />
+    <script src="releases.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Pedro Organiza home">
+        <img src="assets/logo_web.png" width="48" height="48" alt="" />
+        <span><b>Pedro</b> Organiza</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#interface">Interface</a>
+        <a href="#principles">Principles</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <nav class="languages" aria-label="Language"><a href="index.html" lang="en" aria-current="page">EN</a><a href="es.html" lang="es">ES</a><a href="de.html" lang="de">DE</a></nav>
     </header>
 
-    <!-- ================= MAIN CONTENT ================= -->
-
-    <main style="flex: 1; padding: 48px 32px; max-width: 1100px; width: 100%; margin: 0 auto;">
-
-      <!-- WHAT IS PEDRO -->
-
-      <section style="margin-bottom: 64px;">
-        
-        <h2>What is Pedro?</h2>
-        <p style="color: var(--color-text-secondary); max-width: 800px;">
-          Pedro Organiza is a deterministic, knowledge-driven music library analyzer and restructuring engine.
-          It builds a local SQLite knowledge base, detects duplicates and variants, clusters ambiguous files,
-          and lets you review everything before any action is applied.
-        </p>
-
-        <ul style="color: var(--color-text-secondary);">
-          <li>Designed for tens of thousands of tracks</li>
-          <li>Safe, auditable, deterministic workflows</li>
-          <li>No silent destructive actions</li>
-          <li>Local-first, no cloud, no subscriptions</li>
-        </ul>
-      </section>
-
-      <section style="margin-bottom: 64px;">
-        <h2>Who Pedro Is For</h2>
-
-        <div style="max-width: 820px; color: var(--color-text-secondary);">
-
-          <p>
-            Pedro is built for serious music collectors and library curators —
-            especially those managing large, long-lived collections where safety matters.
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> deterministic music library management</p>
+          <h1>Your music library.<br /><em>Your rules.</em></h1>
+          <p class="lede">
+            Pedro Organiza helps you understand, clean up, and restructure a music collection
+            without surrendering control. Every filesystem change is planned, visible, and yours to approve.
           </p>
-
-          <ul>
-            <li>Collectors with tens or hundreds of thousands of tracks</li>
-            <li>Users frustrated with fragile media player databases</li>
-            <li>People who prefer local-first tools over cloud services</li>
-            <li>Anyone who wants preview-before-apply guarantees</li>
-            <li>Engineers and archivists who value deterministic behavior</li>
-          </ul>
-
-          <p>
-            Pedro is intentionally opinionated:
-            it favors safety, auditability, and control over automation magic.
-          </p>
-
-        </div>
-      </section>
-      <!-- CORE PRINCIPLES -->
-
-      <section style="margin-bottom: 64px;">
-        <h2>Core Principles</h2>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
-
-          <div class="startup-card">
-            <strong>Knowledge Before Action</strong>
-            <p class="bulk-hint">
-              All analysis happens first. Files are never modified during ingestion or analysis.
-            </p>
+          <div class="actions">
+            <a class="button primary" href="#how-it-works">See the workflow</a>
+            <a class="button secondary" href="#roadmap">See what’s next</a>
           </div>
-
-          <div class="startup-card">
-            <strong>Human in the Loop</strong>
-            <p class="bulk-hint">
-              Pedro assists; it never overrides your judgment.
-            </p>
+          <p class="ownership-note">A permanently free, sovereign CLI. Your library stays under your ownership.</p>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of Pedro’s preview-first workflow">
+          <div class="glow glow-one"></div><div class="glow glow-two"></div>
+          <div class="console-card">
+            <div class="console-top"><span></span><span></span><span></span><code>pedro preview</code></div>
+            <div class="console-body">
+              <p class="command"><i>$</i> scan /music/library</p>
+              <p class="dim">4,218 tracks indexed · 0 files changed</p>
+              <div class="plan-line"><b>MOVE</b><span>Jazz / Coltrane / Blue Train</span></div>
+              <div class="plan-line"><b>COPY</b><span>Ambient / Eno / Apollo</span></div>
+              <div class="plan-line"><b>REVIEW</b><span>12 duplicate candidates</span></div>
+              <p class="safe"><strong>✓</strong> Plan ready for your review</p>
+            </div>
           </div>
-
-          <div class="startup-card">
-            <strong>Database as Source of Truth</strong>
-            <p class="bulk-hint">
-              The filesystem is an execution target, not the database.
-            </p>
-          </div>
-
-          <div class="startup-card">
-            <strong>Deterministic & Auditable</strong>
-            <p class="bulk-hint">
-              Every step is reproducible, inspectable, and reversible.
-            </p>
-          </div>
-
         </div>
       </section>
 
-      <section style="margin-bottom: 64px;">
-        <h2>Deterministic Duplicate Intelligence</h2>
+      <section class="workflow section" id="how-it-works">
+        <div class="section-heading">
+          <p class="eyebrow">A deliberate workflow</p>
+          <h2>Understand first.<br />Change later.</h2>
+          <p>Pedro is built for collections that matter: the ones accumulated over years, full of history, context, and irreplaceable files.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="step-no">01</span><div><h3>Scan</h3><p>Build a structured view of your library. Nothing is moved or rewritten.</p></div></li>
+          <li><span class="step-no">02</span><div><h3>Review</h3><p>Inspect normalization, duplicates, and proposed organization in one explicit plan.</p></div></li>
+          <li><span class="step-no">03</span><div><h3>Preview</h3><p>See exactly what Pedro would do before your files are touched.</p></div></li>
+          <li><span class="step-no">04</span><div><h3>Apply</h3><p>You make the final decision. No silent mutations; no destructive default.</p></div></li>
+        </ol>
+      </section>
 
-        <div style="max-width: 820px; color: var(--color-text-secondary);">
-
-          <p>
-            Pedro 0.8 introduces deterministic duplicate clustering built on reproducible signals
-            instead of opaque heuristics.
-          </p>
-
-          <ul>
-            <li>Exact hash matching</li>
-            <li>Audio fingerprint correlation</li>
-            <li>Metadata similarity signals</li>
-            <li>Transparent duplicate clusters</li>
-            <li>Advisory primary suggestions (never automatic)</li>
-          </ul>
-
-          <p>
-            Every duplicate decision is explainable, reproducible, and reviewable —
-            no black boxes, no surprise deletions.
-          </p>
-
+      <section class="interface section" id="interface">
+        <div class="section-heading"><p class="eyebrow">The existing curation console</p><h2>Details without<br />losing the big picture.</h2><p>The visual interface supports review of a library’s structure while the deterministic engine remains the authority for planned filesystem actions.</p></div>
+        <div class="screenshot-stack">
+          <figure class="screen screen-main"><img src="assets/screenshot1.jpg" alt="Pedro Organiza’s music library review interface" /></figure>
+          <figure class="screen screen-left"><img src="assets/screenshot2.jpg" alt="Pedro Organiza’s filter and library view" /></figure>
+          <figure class="screen screen-right"><img src="assets/screenshot3.jpg" alt="Pedro Organiza’s detailed curation interface" /></figure>
         </div>
       </section>
 
-      <section style="margin-bottom: 64px;">
-        <h2>Safety by Design</h2>
-
-        <div style="max-width: 820px; color: var(--color-text-secondary);">
-
-          <p>
-            Pedro was engineered around one assumption:
-            your music library is irreplaceable.
-          </p>
-
-          <ul>
-            <li>Non-destructive by default</li>
-            <li>Preview every filesystem operation before execution</li>
-            <li>Deterministic outcomes — the same state produces the same result</li>
-            <li>Quarantine instead of silent deletion</li>
-            <li>Explicit confirmation required for permanent deletes</li>
-            <li>Local SQLite knowledge base — your data stays yours</li>
-            <li>Database-backed rollbacks and full auditability</li>
-          </ul>
-
-          <p>
-            Pedro behaves less like a media player and more like
-            a controlled filesystem orchestration engine.
-          </p>
-
+      <section class="principles section" id="principles">
+        <div class="section-heading compact"><p class="eyebrow">Built around trust</p><h2>Tools should serve<br />the collection’s owner.</h2></div>
+        <div class="principle-grid">
+          <article><div class="icon">⌘</div><h3>Local by design</h3><p>Your collection is not a product. Pedro works from your computer and keeps the operator in charge.</p></article>
+          <article><div class="icon">◫</div><h3>Preview before apply</h3><p>Filesystem actions are planned before execution, so you can inspect their scope and intent.</p></article>
+          <article><div class="icon">◌</div><h3>Deterministic</h3><p>The same library state produces the same plan. No opaque scoring, surprise behavior, or “AI magic.”</p></article>
+          <article><div class="icon">∞</div><h3>Free CLI, forever</h3><p>The sovereign command-line engine remains permanently free: no subscription required to own and organize your library.</p></article>
         </div>
       </section>
 
-      <!-- SCREENSHOTS -->
-
-      <section style="margin-bottom: 64px;">
-        <h2>Interface</h2>
-
-        <div class="screenshot-grid">
-          <img src="assets/screenshot1.jpg" class="screenshot-thumb" alt="Pedro UI 1" />
-          <img src="assets/screenshot2.jpg" class="screenshot-thumb" alt="Pedro UI 2" />
-          <img src="assets/screenshot3.jpg" class="screenshot-thumb" alt="Pedro UI 3" />
+      <section class="feature-release section" id="features">
+        <div class="section-heading"><h2>Explore Pedro</h2></div>
+        <div class="feature-columns">
+          <article class="feature-box"><h3>Core features</h3><ul><li>Scan a music library into a local SQLite database</li><li>Inspect duplicate candidates and metadata</li><li>Create and review deterministic plans</li><li>Preview proposed filesystem actions</li></ul><p>File execution availability depends on the version and safety restrictions; consult the core documentation.</p><a class="button primary core-link" href="https://github.com/crevilla2050/pedro-organiza">Visit and download the core</a></article>
+          <article class="release-box" data-releases><h3>Website releases</h3><p data-release-status role="status">Loading releases from GitHub…</p><ul data-release-list></ul><a href="https://github.com/crevilla2050/pedro-organiza-site/releases">View all website releases</a><noscript><p>GitHub releases require JavaScript.</p></noscript></article>
         </div>
       </section>
 
-      <!-- Modal Overlay -->
-      <div id="screenshot-modal" class="screenshot-modal">
-        <span class="screenshot-close">&times;</span>
-        <img id="screenshot-modal-img" />
-      </div>
-
-      <section style="margin-bottom: 64px;">
-        <h2>First Steps</h2>
-
-        <div style="max-width: 820px; color: var(--color-text-secondary);">
-
-          <p>
-            Getting started with Pedro takes minutes.
-            A typical workflow looks like this:
-          </p>
-
-          <ol>
-            <li>Install Pedro from GitHub</li>
-            <li>Set your active database</li>
-            <li>Analyze your library</li>
-            <li>Preview planned filesystem actions</li>
-            <li>Apply changes when you are ready</li>
-          </ol>
-
-          <pre style="background: var(--color-bg-tertiary); padding: 16px; border-radius: 6px;">
-            pedro db set my_library.db
-            pedro migrate
-            pedro analyze --src /music --lib /library --with-fingerprint
-            pedro preview
-            pedro dupes stats
-            pedro apply --dry-run
-          </pre>
-
-          <p>
-            Nothing touches your files until you explicitly apply it.
-          </p>
-
+      <section class="now-next section" id="roadmap">
+        <div class="section-heading"><p class="eyebrow">Clear status, no promises disguised as features</p><h2>What exists.<br />What we’re building toward.</h2></div>
+        <div class="status-grid">
+          <article class="status-card available"><p class="status-label">Implemented foundation</p><h3>Safe, deterministic organization</h3><ul><li>Library scanning and structured knowledge</li><li>Explicit plans for file operations</li><li>Preview-before-apply workflow</li><li>Conservative handling of destructive actions</li></ul></article>
+          <article class="status-card future"><p class="status-label">Roadmap</p><h3>More ways to curate with confidence</h3><ul><li>Interactive normalization workflows</li><li>A UI layer for the deterministic engine</li><li>Safer batch duplicate resolution</li><li>Export profiles and library slicing</li></ul></article>
         </div>
       </section>
 
-      <!-- GET STARTED -->
-
-      <section>
-        <h2>Get Started</h2>
-
-        <p style="color: var(--color-text-secondary); max-width: 720px;">
-          Pedro Organiza is free for personal and non-commercial use and runs on Linux, macOS, and Windows.
-          Installation and usage instructions are available on GitHub.
-        </p>
-        <p style="color: var(--color-text-muted); font-size: 14px;">
-          Pedro is actively used on large real-world libraries (50k+ tracks) and evolving rapidly through community feedback.
-        </p>
-        <a href="changelog.html" class="btn-secondary" style="text-decoration:none;">
-          View Changelog
-        </a>
-        <a href="https://github.com/crevilla2050/pedro-organiza" class="btn-primary" style="text-decoration: none;">
-          Documentation & Download
-        </a>
+      <section class="closing section">
+        <img src="assets/logo_web.png" width="82" height="82" alt="Pedro Organiza logo" />
+        <p class="eyebrow">For people who care about their collections</p>
+        <h2>Organize with intent.</h2>
+        <p>Pedro is a long-term systems project for music libraries that deserve transparency, reproducibility, and respect.</p>
+        <a class="button primary" href="#top">Start with your library</a>
       </section>
-
     </main>
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer style="
-      padding: 24px 32px;
-      border-top: 1px solid var(--color-border);
-      background: var(--color-bg-secondary);
-      color: var(--color-text-muted);
-      font-size: 13px;
-      text-align: center;
-    ">
-      © 2026 Carlos Revilla — Pedro Organiza  
-      <br />
-      Knowledge first. Actions later. Determinism always.
-    </footer>
-
-  </div>
-<script>
-  const modal = document.getElementById("screenshot-modal");
-  const modalImg = document.getElementById("screenshot-modal-img");
-  const closeBtn = document.querySelector(".screenshot-close");
-
-  document.querySelectorAll(".screenshot-thumb").forEach(img => {
-    img.addEventListener("click", () => {
-      modalImg.src = img.src;
-      modal.classList.add("show");
-    });
-  });
-
-  closeBtn.addEventListener("click", () => {
-    modal.classList.remove("show");
-  });
-
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      modal.classList.remove("show");
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      modal.classList.remove("show");
-    }
-  });
-</script>
-
-</body>
+    <footer>By the creators of Dennis The Forge, made in Oaxaca with a little bit of Köln - All Rights Reserved - Ilpresim - 2026</footer>
+  </body>
 </html>
-

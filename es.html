@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pedro Organiza is a deterministic, preview-first music library organizer that keeps you in control."
+    />
+    <title>Pedro Organiza — Tu biblioteca. Tus reglas.</title>
+    <link rel="icon" href="assets/logo_web.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="languages.css" />
+    <link rel="stylesheet" href="releases.css" />
+    <script src="releases.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Ir al contenido</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Inicio de Pedro Organiza">
+        <img src="assets/logo_web.png" width="48" height="48" alt="" />
+        <span><b>Pedro</b> Organiza</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#how-it-works">Cómo funciona</a>
+        <a href="#interface">Interfaz</a>
+        <a href="#principles">Principios</a>
+        <a href="#roadmap">Hoja de ruta</a>
+      </nav>
+      <nav class="languages" aria-label="Idioma"><a href="index.html" lang="en">EN</a><a href="es.html" lang="es" aria-current="page">ES</a><a href="de.html" lang="de">DE</a></nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> gestión determinista de bibliotecas musicales</p>
+          <h1>Tu biblioteca musical.<br /><em>Tus reglas.</em></h1>
+          <p class="lede">
+            Pedro Organiza te ayuda a entender, ordenar y reorganizar tu colección musical sin perder el control. Cada cambio en los archivos se planifica, es visible y requiere tu aprobación.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#how-it-works">Conoce el proceso</a>
+            <a class="button secondary" href="#roadmap">Ver lo que sigue</a>
+          </div>
+          <p class="ownership-note">Una herramienta de línea de comandos soberana y gratuita para siempre. Tu biblioteca sigue siendo tuya.</p>
+        </div>
+        <div class="hero-visual" aria-label="Ilustración del proceso de vista previa de Pedro">
+          <div class="glow glow-one"></div><div class="glow glow-two"></div>
+          <div class="console-card">
+            <div class="console-top"><span></span><span></span><span></span><code>pedro preview</code></div>
+            <div class="console-body">
+              <p class="command"><i>$</i> scan /music/library</p>
+              <p class="dim">4,218 pistas indexadas · 0 archivos modificados</p>
+              <div class="plan-line"><b>MOVE</b><span>Jazz / Coltrane / Blue Train</span></div>
+              <div class="plan-line"><b>COPY</b><span>Ambient / Eno / Apollo</span></div>
+              <div class="plan-line"><b>REVIEW</b><span>12 posibles duplicados</span></div>
+              <p class="safe"><strong>✓</strong> Plan listo para tu revisión</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workflow section" id="how-it-works">
+        <div class="section-heading">
+          <p class="eyebrow">Un proceso consciente</p>
+          <h2>Primero comprende.<br />Después cambia.</h2>
+          <p>Pedro está hecho para colecciones importantes: reunidas durante años, llenas de historia, contexto y archivos irremplazables.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="step-no">01</span><div><h3>Escanear</h3><p>Crea una vista estructurada de tu biblioteca. Nada se mueve ni se reescribe.</p></div></li>
+          <li><span class="step-no">02</span><div><h3>Revisar</h3><p>Examina la normalización, los duplicados y la organización propuesta en un plan explícito.</p></div></li>
+          <li><span class="step-no">03</span><div><h3>Vista previa</h3><p>Ve exactamente lo que haría Pedro antes de modificar tus archivos.</p></div></li>
+          <li><span class="step-no">04</span><div><h3>Aplicar</h3><p>Tú tomas la decisión final. Sin cambios silenciosos ni acciones destructivas por defecto.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="interface section" id="interface">
+        <div class="section-heading"><p class="eyebrow">La consola de curación existente</p><h2>Los detalles sin<br />perder la visión general.</h2><p>La interfaz visual permite revisar la estructura de la biblioteca; el motor determinista gobierna las acciones planificadas sobre los archivos.</p></div>
+        <div class="screenshot-stack">
+          <figure class="screen screen-main"><img src="assets/screenshot1.jpg" alt="Pedro Organiza’s music library review interface" /></figure>
+          <figure class="screen screen-left"><img src="assets/screenshot2.jpg" alt="Pedro Organiza’s filter and library view" /></figure>
+          <figure class="screen screen-right"><img src="assets/screenshot3.jpg" alt="Pedro Organiza’s detailed curation interface" /></figure>
+        </div>
+      </section>
+
+      <section class="principles section" id="principles">
+        <div class="section-heading compact"><p class="eyebrow">Creado para inspirar confianza</p><h2>Las herramientas deben servir<br />a quien posee la colección.</h2></div>
+        <div class="principle-grid">
+          <article><div class="icon">⌘</div><h3>Local por diseño</h3><p>Tu colección no es un producto. Pedro funciona en tu computadora y te mantiene al mando.</p></article>
+          <article><div class="icon">◫</div><h3>Vista previa antes de aplicar</h3><p>Las acciones sobre los archivos se planifican antes de ejecutarse para que puedas revisar su alcance e intención.</p></article>
+          <article><div class="icon">◌</div><h3>Determinista</h3><p>El mismo estado de la biblioteca produce el mismo plan. Sin puntuaciones opacas, sorpresas ni «magia de IA».</p></article>
+          <article><div class="icon">∞</div><h3>CLI gratuita, para siempre</h3><p>El motor soberano de línea de comandos será gratuito para siempre: no necesitas una suscripción para poseer y organizar tu biblioteca.</p></article>
+        </div>
+      </section>
+
+      <section class="feature-release section" id="features">
+        <div class="section-heading"><h2>Conoce Pedro</h2></div>
+        <div class="feature-columns">
+          <article class="feature-box"><h3>Funciones principales</h3><ul><li>Escanea una biblioteca musical en una base de datos SQLite local</li><li>Revisa posibles duplicados y metadatos</li><li>Crea y revisa planes deterministas</li><li>Consulta una vista previa de las acciones propuestas</li></ul><p>La disponibilidad de ejecución de archivos depende de la versión y de las restricciones de seguridad; consulta la documentación del núcleo.</p><a class="button primary core-link" href="https://github.com/crevilla2050/pedro-organiza">Visitar y descargar el núcleo</a></article>
+          <article class="release-box" data-releases><h3>Versiones del sitio web</h3><p data-release-status role="status">Cargando versiones desde GitHub…</p><ul data-release-list></ul><a href="https://github.com/crevilla2050/pedro-organiza-site/releases">Ver todas las versiones del sitio web</a><noscript><p>GitHub releases require JavaScript.</p></noscript></article>
+        </div>
+      </section>
+
+      <section class="now-next section" id="roadmap">
+        <div class="section-heading"><p class="eyebrow">Estado claro, sin promesas disfrazadas de funciones</p><h2>Lo que existe.<br />Hacia dónde vamos.</h2></div>
+        <div class="status-grid">
+          <article class="status-card available"><p class="status-label">Base implementada</p><h3>Organización segura y determinista</h3><ul><li>Escaneo de bibliotecas y conocimiento estructurado</li><li>Planes explícitos para operaciones de archivos</li><li>Vista previa antes de aplicar</li><li>Tratamiento conservador de acciones destructivas</li></ul></article>
+          <article class="status-card future"><p class="status-label">Hoja de ruta</p><h3>Más formas de organizar con confianza</h3><ul><li>Flujos interactivos de normalización</li><li>Una interfaz para el motor determinista</li><li>Resolución más segura de duplicados por lotes</li><li>Perfiles de exportación y selección de partes de la biblioteca</li></ul></article>
+        </div>
+      </section>
+
+      <section class="closing section">
+        <img src="assets/logo_web.png" width="82" height="82" alt="Pedro Organiza logo" />
+        <p class="eyebrow">Para quienes cuidan sus colecciones</p>
+        <h2>Organiza con intención.</h2>
+        <p>Pedro es un proyecto a largo plazo para bibliotecas musicales que merecen transparencia, reproducibilidad y respeto.</p>
+        <a class="button primary" href="#top">Empieza con tu biblioteca</a>
+      </section>
+    </main>
+    <footer>By the creators of Dennis The Forge, made in Oaxaca with a little bit of Köln - All Rights Reserved - Ilpresim - 2026</footer>
+  </body>
+</html>
