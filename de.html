@@ -1,122 +1,28 @@
 <!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Pedro Organiza is a deterministic, preview-first music library organizer that keeps you in control."
-    />
-    <title>Pedro Organiza — Deine Bibliothek. Deine Regeln.</title>
-    <link rel="icon" href="assets/logo_web.png" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="languages.css" />
-    <link rel="stylesheet" href="releases.css" />
-    <script src="releases.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Zum Inhalt springen</a>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Pedro Organiza Startseite">
-        <img src="assets/logo_web.png" width="48" height="48" alt="" />
-        <span><b>Pedro</b> Organiza</span>
-      </a>
-      <nav aria-label="Hauptnavigation">
-        <a href="#how-it-works">So funktioniert es</a>
-        <a href="#interface">Oberfläche</a>
-        <a href="#principles">Prinzipien</a>
-        <a href="#roadmap">Ausblick</a>
-      </nav>
-      <nav class="languages" aria-label="Sprache"><a href="index.html" lang="en">EN</a><a href="es.html" lang="es">ES</a><a href="de.html" lang="de" aria-current="page">DE</a></nav>
-    </header>
-
-    <main id="main">
-      <section class="hero" id="top">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> deterministische Verwaltung von Musikbibliotheken</p>
-          <h1>Deine Musikbibliothek.<br /><em>Deine Regeln.</em></h1>
-          <p class="lede">
-            Pedro Organiza hilft dir, deine Musiksammlung zu verstehen, aufzuräumen und neu zu strukturieren. Du behältst die Kontrolle: Jede Dateiänderung wird geplant, angezeigt und von dir freigegeben.
-          </p>
-          <div class="actions">
-            <a class="button primary" href="#how-it-works">Ablauf ansehen</a>
-            <a class="button secondary" href="#roadmap">Ausblick ansehen</a>
-          </div>
-          <p class="ownership-note">Eine dauerhaft kostenlose, souveräne CLI. Deine Bibliothek bleibt in deinem Besitz.</p>
-        </div>
-        <div class="hero-visual" aria-label="Illustration von Pedros Ablauf mit Vorschau">
-          <div class="glow glow-one"></div><div class="glow glow-two"></div>
-          <div class="console-card">
-            <div class="console-top"><span></span><span></span><span></span><code>pedro preview</code></div>
-            <div class="console-body">
-              <p class="command"><i>$</i> scan /music/library</p>
-              <p class="dim">4.218 Titel erfasst · 0 Dateien geändert</p>
-              <div class="plan-line"><b>MOVE</b><span>Jazz / Coltrane / Blue Train</span></div>
-              <div class="plan-line"><b>COPY</b><span>Ambient / Eno / Apollo</span></div>
-              <div class="plan-line"><b>REVIEW</b><span>12 mögliche Duplikate</span></div>
-              <p class="safe"><strong>✓</strong> Plan zur Prüfung bereit</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="workflow section" id="how-it-works">
-        <div class="section-heading">
-          <p class="eyebrow">Ein durchdachter Ablauf</p>
-          <h2>Erst verstehen.<br />Dann verändern.</h2>
-          <p>Pedro ist für Sammlungen gemacht, die über Jahre gewachsen sind und voller Geschichte, Kontext und unersetzlicher Dateien stecken.</p>
-        </div>
-        <ol class="steps">
-          <li><span class="step-no">01</span><div><h3>Erfassen</h3><p>Erstelle eine strukturierte Ansicht deiner Bibliothek. Dabei wird nichts verschoben oder überschrieben.</p></div></li>
-          <li><span class="step-no">02</span><div><h3>Prüfen</h3><p>Prüfe Normalisierung, Duplikate und vorgeschlagene Ordnung in einem nachvollziehbaren Plan.</p></div></li>
-          <li><span class="step-no">03</span><div><h3>Vorschau</h3><p>Sieh genau, was Pedro tun würde, bevor deine Dateien verändert werden.</p></div></li>
-          <li><span class="step-no">04</span><div><h3>Anwenden</h3><p>Du triffst die letzte Entscheidung. Keine stillen Änderungen und keine zerstörerischen Voreinstellungen.</p></div></li>
-        </ol>
-      </section>
-
-      <section class="interface section" id="interface">
-        <div class="section-heading"><p class="eyebrow">Die bestehende Verwaltungsoberfläche</p><h2>Details sehen und<br />den Überblick behalten.</h2><p>Die Oberfläche hilft bei der Prüfung der Bibliotheksstruktur; die deterministische Engine steuert die geplanten Dateiaktionen.</p></div>
-        <div class="screenshot-stack">
-          <figure class="screen screen-main"><img src="assets/screenshot1.jpg" alt="Pedro Organiza’s music library review interface" /></figure>
-          <figure class="screen screen-left"><img src="assets/screenshot2.jpg" alt="Pedro Organiza’s filter and library view" /></figure>
-          <figure class="screen screen-right"><img src="assets/screenshot3.jpg" alt="Pedro Organiza’s detailed curation interface" /></figure>
-        </div>
-      </section>
-
-      <section class="principles section" id="principles">
-        <div class="section-heading compact"><p class="eyebrow">Auf Vertrauen gebaut</p><h2>Werkzeuge sollen<br />den Besitzern der Sammlung dienen.</h2></div>
-        <div class="principle-grid">
-          <article><div class="icon">⌘</div><h3>Lokal konzipiert</h3><p>Deine Sammlung ist kein Produkt. Pedro läuft auf deinem Computer und du behältst die Kontrolle.</p></article>
-          <article><div class="icon">◫</div><h3>Vorschau vor dem Anwenden</h3><p>Dateiaktionen werden vor der Ausführung geplant, damit du Umfang und Zweck prüfen kannst.</p></article>
-          <article><div class="icon">◌</div><h3>Deterministisch</h3><p>Derselbe Bibliothekszustand erzeugt denselben Plan. Keine undurchsichtigen Bewertungen, Überraschungen oder „KI-Magie“.</p></article>
-          <article><div class="icon">∞</div><h3>CLI dauerhaft kostenlos</h3><p>Die souveräne Kommandozeilen-Engine bleibt dauerhaft kostenlos: Für Besitz und Verwaltung deiner Bibliothek brauchst du kein Abonnement.</p></article>
-        </div>
-      </section>
-
-      <section class="feature-release section" id="features">
-        <div class="section-heading"><h2>Pedro entdecken</h2></div>
-        <div class="feature-columns">
-          <article class="feature-box"><h3>Kernfunktionen</h3><ul><li>Musikbibliothek in einer lokalen SQLite-Datenbank erfassen</li><li>Mögliche Duplikate und Metadaten prüfen</li><li>Deterministische Pläne erstellen und prüfen</li><li>Vorgeschlagene Dateiaktionen vorab ansehen</li></ul><p>Die Verfügbarkeit der Dateiausführung hängt von Version und Sicherheitsbeschränkungen ab; siehe die Dokumentation des Kerns.</p><a class="button primary core-link" href="https://github.com/crevilla2050/pedro-organiza">Kern ansehen und herunterladen</a></article>
-          <article class="release-box" data-releases><h3>Website-Releases</h3><p data-release-status role="status">Releases werden von GitHub geladen…</p><ul data-release-list></ul><a href="https://github.com/crevilla2050/pedro-organiza-site/releases">Alle Website-Releases ansehen</a><noscript><p>GitHub releases require JavaScript.</p></noscript></article>
-        </div>
-      </section>
-
-      <section class="now-next section" id="roadmap">
-        <div class="section-heading"><p class="eyebrow">Klarer Status statt Versprechen als Funktionen</p><h2>Was existiert.<br />Woran wir arbeiten.</h2></div>
-        <div class="status-grid">
-          <article class="status-card available"><p class="status-label">Implementierte Grundlage</p><h3>Sichere, deterministische Organisation</h3><ul><li>Bibliothekserfassung und strukturiertes Wissen</li><li>Explizite Pläne für Dateioperationen</li><li>Vorschau vor dem Anwenden</li><li>Zurückhaltender Umgang mit zerstörerischen Aktionen</li></ul></article>
-          <article class="status-card future"><p class="status-label">Ausblick</p><h3>Mehr Möglichkeiten für sichere Verwaltung</h3><ul><li>Interaktive Normalisierungsabläufe</li><li>Eine Oberfläche für die deterministische Engine</li><li>Sicherere Stapelbearbeitung von Duplikaten</li><li>Exportprofile und Bibliotheksauszüge</li></ul></article>
-        </div>
-      </section>
-
-      <section class="closing section">
-        <img src="assets/logo_web.png" width="82" height="82" alt="Pedro Organiza logo" />
-        <p class="eyebrow">Für Menschen, denen ihre Sammlung wichtig ist</p>
-        <h2>Bewusst organisieren.</h2>
-        <p>Pedro ist ein langfristiges Projekt für Musikbibliotheken, die Transparenz, Reproduzierbarkeit und Respekt verdienen.</p>
-        <a class="button primary" href="#top">Beginne mit deiner Bibliothek</a>
-      </section>
-    </main>
-    <footer>By the creators of Dennis The Forge, made in Oaxaca with a little bit of Köln - All Rights Reserved - Ilpresim - 2026</footer>
-  </body>
-</html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Erfasse deine Musikbibliothek, prüfe mögliche Duplikate und sieh dir Dateiaktionen vor dem Anwenden an."><title>Pedro Organiza — Organisiere deine Musik mit einem Plan.</title><link rel="icon" href="assets/logo_web.png"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="languages.css"><link rel="stylesheet" href="redesign.css"></head><body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a><header class="site-header"><a class="brand" href="#top"><img src="assets/logo_web.png" width="48" height="48" alt=""><span><b>Pedro</b> Organiza</span></a><nav aria-label="Sprache"><a href="#features">Funktionen</a><a href="#example">Beispiel</a><a href="#status">Status</a><a href="#license">Lizenz</a></nav><nav class="languages" aria-label="Sprache"><a href="index.html" lang="en">EN</a><a href="es.html" lang="es">ES</a><a href="de.html" lang="de" aria-current="page">DE</a></nav></header>
+<main id="main"><section class="landing-hero" id="top"><div><p class="eyebrow">Pedro Organiza · CLI</p><h1>Organisiere deine Musik mit einem Plan.</h1><p class="lede">Erfasse deine Musikbibliothek, prüfe mögliche Duplikate und sieh dir Dateiaktionen vor dem Anwenden an.</p><a class="button primary" href="https://github.com/crevilla2050/pedro-organiza">Kern und Installationsanleitung ansehen</a><p class="license-short">Für persönliche und nicht kommerzielle Nutzung kostenlos. Kommerzielle Nutzung benötigt eine Genehmigung oder separate Lizenz. Die Lizenz enthält die Bedingungen.</p></div><img class="hero-logo" src="assets/logo_web.png" width="200" height="200" alt="Pedro Organiza"></section>
+<section class="content-section" id="features"><p class="eyebrow">Pedro Organiza</p><h2>Was Pedro kann</h2><ul class="feature-list"><li>Erfasst unterstützte Musikdateien und Metadaten in einer lokalen SQLite-Datenbank.</li><li>Berechnet SHA-256-Prüfsummen; optionales Audio-Fingerprinting nutzt Chromaprint und ffmpeg.</li><li>Gruppiert mögliche Duplikate und schlägt eine Hauptdatei zur Prüfung vor.</li><li>Zeigt anstehende Dateiaktionen an und bindet die Freigabe an einen Plan-Hash.</li></ul><p>Dateiendungen des Scanners: MP3, FLAC, WAV, M4A, OGG, AAC und Opus. Python 3.10 oder neuer.</p></section>
+<section class="content-section" id="example"><p class="eyebrow">pedro apply --dry-run</p><h2>Eine echte Vorschau</h2><p>Unbearbeitete Ausgabe des aktuellen Entwicklungsstands mit einer temporären Testdatenbank und einer eigens angelegten 16-Byte-Testdatei. Es handelt sich nicht um ein echtes Musikstück. Pfade und Dateimerkmale gehören zu diesem Lauf.</p><p>Die aktive Datenbank enthielt eine geplante Verschiebung; ausgeführt wurde pedro apply --dry-run --root mit dem temporären Verzeichnis.</p><pre class="plan-output"><code>{
+  "mode": "preview",
+  "plan_hash": "389bfd4ce4944e289dccbcbb60f45adc01ac4ed0ae6d07353cc7e2db27aff47e",
+  "move_count": 1,
+  "actions": [
+    {
+      "id": 1,
+      "file_id": 1,
+      "action": "move",
+      "src_path": "/tmp/pedro-demo-d_jhnulc/track.wav",
+      "dst_path": "/tmp/pedro-demo-d_jhnulc/out.wav",
+      "source_precondition": {
+        "device": 2085,
+        "inode": 8404802,
+        "size": 16,
+        "mtime_ns": 1796925784753572539,
+        "sha256": "9c8fe09467b598b462b55c5af67ed35d55084b0d24cc5b219212a7124c3c21e9"
+      }
+    }
+  ]
+}</code></pre></section>
+<section class="content-section" id="status"><h2>Status</h2><div class="status-grid"><article class="status-card"><h3>Im aktuellen Entwicklungsstand</h3><ul><li>Erfassung, Duplikatanalyse und Vorschau von Aktionen sind implementiert.</li><li>Freigegebene Pläne können über die CLI ausgeführt werden; endgültiges Löschen benötigt eine separate Genehmigung.</li></ul></article><article class="status-card"><h3>Grenzen und Pläne</h3><ul><li>Verzeichnisbereinigung und das Schreiben von Coverbildern sind deaktiviert.</li><li>Interaktive Normalisierung und sicherere Stapelbearbeitung von Duplikaten sind geplant.</li><li>Die Dateiausführung unterliegt Plattform- und Dateisystembeschränkungen; siehe Dokumentation.</li></ul></article></div></section>
+<section class="content-section" id="license"><h2>Lizenz</h2><p>Für persönliche und nicht kommerzielle Nutzung kostenlos. Kommerzielle Nutzung benötigt eine Genehmigung oder separate Lizenz. Die Lizenz enthält die Bedingungen.</p><p><a href="https://github.com/crevilla2050/pedro-organiza/blob/main/LICENCE">LICENCE</a> · <a href="https://github.com/crevilla2050/pedro-organiza/releases">Kern-Releases</a> · <a href="https://github.com/crevilla2050/pedro-organiza">GitHub</a></p></section></main><footer>By the creators of Dennis The Forge, made in Oaxaca with a little bit of Köln - All Rights Reserved - Ilpresim - 2026</footer></body></html>
