@@ -1,28 +1,366 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Scan your music library, inspect duplicate candidates, and review a file plan before applying it."><title>Pedro Organiza — Organize your music with a plan.</title><link rel="icon" href="assets/logo_web.png"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="languages.css"><link rel="stylesheet" href="redesign.css"></head><body>
-<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="#top"><img src="assets/logo_web.png" width="48" height="48" alt=""><span><b>Pedro</b> Organiza</span></a><nav aria-label="Language"><a href="#features">Features</a><a href="#example">Example</a><a href="#status">Status</a><a href="#license">License</a></nav><nav class="languages" aria-label="Language"><a href="index.html" lang="en" aria-current="page">EN</a><a href="es.html" lang="es">ES</a><a href="de.html" lang="de">DE</a></nav></header>
-<main id="main"><section class="landing-hero" id="top"><div><p class="eyebrow">Pedro Organiza · CLI</p><h1>Organize your music with a plan.</h1><p class="lede">Scan your music library, inspect duplicate candidates, and review a file plan before applying it.</p><a class="button primary" href="https://github.com/crevilla2050/pedro-organiza">View the core and installation instructions</a><p class="license-short">Free for personal and non-commercial use. Commercial use requires permission or a separate license. See the actual license for terms.</p></div><img class="hero-logo" src="assets/logo_web.png" width="200" height="200" alt="Pedro Organiza"></section>
-<section class="content-section" id="features"><p class="eyebrow">Pedro Organiza</p><h2>What Pedro does</h2><ul class="feature-list"><li>Indexes supported music files and metadata in a local SQLite database.</li><li>Computes SHA-256 file checksums; optional audio fingerprinting uses Chromaprint and ffmpeg.</li><li>Groups duplicate candidates and suggests a primary for review.</li><li>Previews pending file actions and binds approval to a plan hash.</li></ul><p>Scanner extensions: MP3, FLAC, WAV, M4A, OGG, AAC, and Opus. Python 3.10 or newer.</p></section>
-<section class="content-section" id="example"><p class="eyebrow">pedro apply --dry-run</p><h2>A real preview</h2><p>Unedited output from the current development checkout, using a temporary test database and a disposable 16-byte fixture. This is a test file, not a real song. Paths and file identity values are specific to this run.</p><p>The active database contained one pending move; we ran pedro apply --dry-run --root followed by the temporary root path.</p><pre class="plan-output"><code>{
-  "mode": "preview",
-  "plan_hash": "389bfd4ce4944e289dccbcbb60f45adc01ac4ed0ae6d07353cc7e2db27aff47e",
-  "move_count": 1,
-  "actions": [
-    {
-      "id": 1,
-      "file_id": 1,
-      "action": "move",
-      "src_path": "/tmp/pedro-demo-d_jhnulc/track.wav",
-      "dst_path": "/tmp/pedro-demo-d_jhnulc/out.wav",
-      "source_precondition": {
-        "device": 2085,
-        "inode": 8404802,
-        "size": 16,
-        "mtime_ns": 1796925784753572539,
-        "sha256": "9c8fe09467b598b462b55c5af67ed35d55084b0d24cc5b219212a7124c3c21e9"
-      }
-    }
-  ]
-}</code></pre></section>
-<section class="content-section" id="status"><h2>Status</h2><div class="status-grid"><article class="status-card"><h3>In the current development checkout</h3><ul><li>Scanning, duplicate analysis and action previews are implemented.</li><li>Approved plans can be executed through the CLI; permanent deletion requires separate authorization.</li></ul></article><article class="status-card"><h3>Limits and planned work</h3><ul><li>Directory cleanup and artwork writes are disabled.</li><li>Interactive normalization and safer batch duplicate workflows remain planned.</li><li>Filesystem execution has platform and filesystem constraints; see the documentation before use.</li></ul></article></div></section>
-<section class="content-section" id="license"><h2>License</h2><p>Free for personal and non-commercial use. Commercial use requires permission or a separate license. See the actual license for terms.</p><p><a href="https://github.com/crevilla2050/pedro-organiza/blob/main/LICENCE">LICENCE</a> · <a href="https://github.com/crevilla2050/pedro-organiza/releases">Core releases</a> · <a href="https://github.com/crevilla2050/pedro-organiza">GitHub</a></p></section></main><footer>By the creators of Dennis The Forge, made in Oaxaca with a little bit of Köln - All Rights Reserved - Ilpresim - 2026</footer></body></html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Pedro Organiza is a music library management workstation. Discover, organize and enjoy your music without surrendering control of your collection." data-i18n-content="description">
+    <title data-i18n="page_title">Pedro Organiza — Your Music. Your Chaos. Your Rules.</title>
+
+    <link rel="icon" href="assets/logo_web.png">
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="languages.css">
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="landing-v2.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site-header">
+    <a class="brand" href="index.html" data-home-link>
+        <img src="assets/logo_web.png" width="48" height="48" alt="">
+        <span><b>Pedro</b> Organiza</span>
+    </a>
+
+    <nav aria-label="Main navigation" data-i18n-aria-label="nav_main_label">
+        <a href="#how-it-works" data-i18n="nav_features">Features</a>
+        <a href="#interface" data-i18n="nav_workstation">Workstation</a>
+        <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
+        <a href="#license" data-i18n="nav_license">License</a>
+        <a href="contact.html" data-contact-link data-i18n="nav_contact">Contact</a>
+    </nav>
+
+    <nav class="languages" aria-label="Language" data-i18n-aria-label="nav_language_label">
+        <a class="contact-mobile" href="contact.html" data-contact-link data-i18n="nav_contact">Contact</a>
+        <a href="index.html?lang=en" lang="en" data-language="en" aria-current="page">EN</a>
+        <a href="index.html?lang=es" lang="es" data-language="es">ES</a>
+        <a href="index.html?lang=de" lang="de" data-language="de">DE</a>
+    </nav>
+</header>
+
+<main id="main" class="landing">
+
+    <section class="landing-hero-v2" id="top">
+
+        <div class="hero-identity">
+            <img class="hero-brand-logo"
+                src="assets/logo_web.png"
+                width="180"
+                height="180"
+                alt="Pedro Organiza">
+
+            <h1 data-i18n-lines="hero_music hero_chaos">Your Music.<br>Your Chaos.<br><span data-i18n="hero_rules">Your Rules.</span></h1>
+        </div>
+
+        <p class="manifesto" data-i18n="manifesto">
+            Pedro is not a music organizer. It is THE music organizer.
+        </p>
+
+        <p class="lede" data-i18n="hero_lede">
+            Discover, organize and enjoy your music collection
+            without surrendering control of it.
+            From a handful of albums to decades of accumulated music,
+            Pedro puts you in charge.
+        </p>
+
+        <div class="actions">
+            <a class="button primary"
+               href="https://github.com/crevilla2050/pedro-organiza" data-i18n="core_explore">
+                Explore Pedro Core
+            </a>
+
+            <a class="button secondary" data-i18n="demo_open"
+   href="http://demo.pedro.localhost/#lang=en"
+   target="_blank" rel="noopener noreferrer">
+    Try the live demo
+</a>
+        </div>
+
+        <figure class="hero-workstation">
+            <a href="assets/screenshots/workstation.png">
+                <img src="assets/screenshots/workstation.png"
+                     width="1440" height="900"
+                     alt="Pedro Organiza workstation with music catalog and active audio player" data-i18n-alt="alt_workstation">
+            </a>
+            <figcaption data-i18n="hero_caption">
+                Pedro Organiza UI 0.8.6 — shown with a test collection.
+            </figcaption>
+        </figure>
+
+    </section>
+
+    <section class="landing-section" id="how-it-works">
+
+        <h2 data-i18n="import_title">Import your music. Keep your organization.</h2>
+
+        <p data-i18n="import_intro">
+            You've spent years building your music collection.
+            Why should installing another application mean
+            restructuring it?
+        </p>
+
+        <p data-i18n="import_catalog">
+            Pedro catalogs your music using a local SQLite database.
+            Explore your recordings, discover duplicate candidates,
+            review metadata and decide what you want to change.
+        </p>
+
+        <div class="safety-statement" id="principles">
+            <strong data-i18n="safety_title">Nothing moves simply because you imported it.</strong>
+            <p data-i18n="safety_body">
+                Pedro separates discovery from filesystem execution.
+                Supported file operations are previewed and approved
+                before execution. Quarantine is the default removal
+                policy; permanent deletion requires additional authorization.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="landing-section" id="interface">
+
+        <h2 data-i18n="workstation_title">Your music workstation</h2>
+
+        <p data-i18n="workstation_intro">
+            Organize, inspect and listen to your collection
+            from a single graphical interface.
+        </p>
+
+        <div class="product-grid">
+
+            <article class="product-card">
+                <a href="assets/screenshots/metadata-editing.png">
+                    <img src="assets/screenshots/metadata-editing.png"
+                         loading="lazy" width="1440" height="900"
+                         alt="Single-track metadata editor" data-i18n-alt="alt_metadata">
+                </a>
+                <div>
+                    <h3 data-i18n="metadata_title">Metadata management</h3>
+                    <p data-i18n="metadata_body">
+                        Review and edit catalog information for individual
+                        recordings.
+                    </p>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <a href="assets/screenshots/bulk-editing.png">
+                    <img src="assets/screenshots/bulk-editing.png"
+                         loading="lazy" width="1440" height="900"
+                         alt="Multiple tracks selected for bulk editing" data-i18n-alt="alt_bulk">
+                </a>
+                <div>
+                    <h3 data-i18n="bulk_title">Bulk editing</h3>
+                    <p data-i18n="bulk_body">
+                        Manage groups of tracks together instead
+                        of correcting every catalog entry individually.
+                    </p>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <a href="assets/screenshots/operations.png">
+                    <img src="assets/screenshots/operations.png"
+                         loading="lazy" width="1440" height="900"
+                         alt="File operations preview with source and destination paths" data-i18n-alt="alt_operations">
+                </a>
+                <div>
+                    <h3 data-i18n="preview_title">See before you change</h3>
+                    <p data-i18n="preview_body">
+                        Review proposed file operations, destinations
+                        and capacity information before approving execution.
+                    </p>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <a href="assets/screenshots/export.png">
+                    <img src="assets/screenshots/export.png"
+                         loading="lazy" width="1440" height="900"
+                         alt="Music library export preview" data-i18n-alt="alt_export">
+                </a>
+                <div>
+                    <h3 data-i18n="export_title">Take your music with you</h3>
+                    <p data-i18n="export_body">
+                        Export copies using supported presets while
+                        preserving the original music library.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="landing-section" id="roadmap">
+
+        <h2 data-i18n="roadmap_title">One workstation. Many possibilities.</h2>
+
+        <p data-i18n="roadmap_intro">
+            Pedro is evolving into a modular platform for managing
+            and enjoying your music, wherever you are.
+        </p>
+
+        <p class="planned-note" data-i18n="roadmap_planned">
+            The following modules are planned, not yet released.
+        </p>
+
+        <div class="module-grid">
+
+            <article class="module-card">
+                <div class="module-art smart-import" aria-hidden="true"></div>
+                <h3>Pedro Smart Import</h3>
+                <p data-i18n="smart_import_body">
+                    Recognize existing directory structures and propose
+                    layouts without requiring users to reorganize their
+                    collections.
+                </p>
+            </article>
+
+            <article class="module-card">
+                <div class="module-art multi-library" aria-hidden="true"></div>
+                <h3>Pedro Multi-Library</h3>
+                <p data-i18n="multi_library_body">
+                    Independent music catalogs, custom layouts and
+                    library-specific import and export presets.
+                </p>
+            </article>
+
+            <article class="module-card">
+                <div class="module-art radio" aria-hidden="true"></div>
+                <h3>Pedro Radio</h3>
+                <p data-i18n="radio_body">
+                    Enjoy your own radio stations and listen
+                    to internet radio from your workstation.
+                </p>
+            </article>
+
+            <article class="module-card">
+                <div class="module-art connect" aria-hidden="true"></div>
+                <h3>Pedro Connect</h3>
+                <p data-i18n="connect_body">
+                    Connect supported external music ecosystems,
+                    subject to available integrations.
+                </p>
+            </article>
+
+            <article class="module-card">
+                <div class="module-art drive" aria-hidden="true"></div>
+                <h3>Pedro Drive</h3>
+                <p data-i18n="drive_body">
+                    A listening experience designed to take
+                    your music on the road.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="landing-section" id="license">
+
+        <h2 data-i18n="edition_title">Choose how you use Pedro.</h2>
+
+        <div class="edition-grid">
+
+            <article class="edition-card">
+                <h3>Pedro Core</h3>
+                <p data-i18n="core_version">Version 0.8.5</p>
+                <p data-i18n="core_body">
+                    The standalone command-line engine.
+                    Scriptable, local and independent of the graphical interface.
+                </p>
+                <p data-i18n="core_terms">
+                    Free for personal and non-commercial use.
+                    Commercial use requires permission or a separate license.
+                </p>
+                <a class="button primary"
+                   href="https://github.com/crevilla2050/pedro-organiza/releases" data-i18n="core_downloads">
+                    Core downloads
+                </a>
+            </article>
+
+            <article class="edition-card">
+                <h3 data-i18n="ui_title">Pedro Organiza Workstation</h3>
+                <p data-i18n="ui_version">Version 0.8.6</p>
+                <p data-i18n="ui_body">
+                    The commercial graphical interface for music catalog
+                    management, editing, playback and supported file workflows.
+                </p>
+                <a class="button secondary" href="contact.html" data-contact-link data-i18n="contact_cta">
+                    Contact us
+                </a>
+            </article>
+
+        </div>
+
+        <p>
+            <a href="https://github.com/crevilla2050/pedro-organiza/blob/main/LICENCE" data-i18n="license_terms">
+                License terms
+            </a>
+            ·
+            <a href="https://github.com/crevilla2050/pedro-organiza" data-i18n="docs">
+                Documentation and source code
+            </a>
+        </p>
+
+        <p class="planned-note" data-i18n="constraints">
+            Filesystem execution is subject to documented platform,
+            permissions and filesystem constraints.
+        </p>
+
+    </section>
+
+
+    <section class="landing-section" id="contact">
+        <h2 data-i18n="contact_title">Let's talk about your music.</h2>
+
+        <p data-i18n="contact_intro">
+            Questions, suggestions, commercial inquiries?
+            We'd love to hear from you.
+        </p>
+
+        <p>
+            <a href="mailto:hello@pedro-organiza.com">
+                hello@pedro-organiza.com
+            </a>
+        </p>
+
+        <div class="landing-contact">
+            <section class="contact-card" aria-labelledby="form-title"><h2 id="form-title" data-i18n="form_title">Send a message</h2><p class="notice" data-i18n="form_notice">The contact form is being prepared. Please email us directly for now.</p><form><fieldset disabled><label for="name" data-i18n="form_name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Your name" required data-i18n-placeholder="placeholder_name"><label for="email" data-i18n="form_email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required data-i18n-placeholder="placeholder_email"><label for="subject" data-i18n="form_subject">Subject</label><input id="subject" name="subject" maxlength="200" placeholder="What would you like to discuss?" required data-i18n-placeholder="placeholder_subject"><label for="message" data-i18n="form_message">Message</label><textarea id="message" name="message" maxlength="5000" placeholder="Tell us what’s on your mind" required data-i18n-placeholder="placeholder_message"></textarea><p data-i18n="form_verification">Verification will be available when the form is activated.</p><button class="button primary" type="button" disabled data-i18n="form_submit">Send message</button></fieldset></form><p class="privacy" data-i18n="form_privacy">We use your information only to deliver and respond to your inquiry. We do not subscribe you to marketing emails.</p></section>
+        </div>
+    </section>
+
+</main>
+
+<footer class="landing-footer" data-i18n="footer">
+    By the creators of Dennis The Forge —
+    Made in Oaxaca with a little bit of Köln.
+    © Ilpresim 2026
+</footer>
+
+
+<div class="modal fade" id="screenshotModal"
+     tabindex="-1" aria-labelledby="screenshotTitle"
+     aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content screenshot-modal">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="screenshotTitle"></h2>
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close" data-i18n-aria-label="modal_close"></button>
+            </div>
+            <div class="modal-body p-2">
+                <img id="screenshotImage" alt="">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="landing.js"></script>
+
+<script type="module" src="i18n/index.js"></script>
+</body>
+</html>

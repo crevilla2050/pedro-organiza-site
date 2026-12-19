@@ -1,0 +1,408 @@
+.landing {
+    width: min(1180px, calc(100% - 3rem));
+    margin: auto;
+}
+
+.landing-hero-v2 {
+    padding: 5rem 0 3rem;
+    text-align: center;
+}
+
+.landing-hero-v2 h1 {
+    font-size: clamp(2.7rem, 6vw, 5.5rem);
+    line-height: 1.08;
+    letter-spacing: -.06em;
+    margin: 1rem auto;
+}
+
+.landing-hero-v2 h1 span {
+    background: var(--brand);
+    background-clip: text;
+    color: transparent;
+}
+
+.landing-hero-v2 .manifesto {
+    font-size: clamp(1.2rem, 2.3vw, 1.8rem);
+    color: var(--text);
+    font-weight: 650;
+}
+
+.landing-hero-v2 .lede {
+    margin: 1.5rem auto;
+    max-width: 48rem;
+}
+
+.landing-hero-v2 .actions {
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.hero-workstation {
+    margin: 3rem auto 0;
+}
+
+.hero-workstation img,
+.product-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: .65rem;
+}
+
+.hero-workstation img {
+    box-shadow: 0 24px 70px #0009,
+                0 0 65px #3fa9f51c;
+}
+
+.hero-workstation figcaption {
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: 1rem;
+}
+
+.landing-section {
+    padding: 4.5rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.landing-section h2 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.15;
+    letter-spacing: -.04em;
+    margin: 0 0 1.5rem;
+}
+
+.landing-section p {
+    color: var(--soft);
+    line-height: 1.7;
+}
+
+.product-grid,
+.edition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.product-card,
+.module-card,
+.edition-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: .7rem;
+    overflow: hidden;
+}
+
+.product-card > div,
+.module-card,
+.edition-card {
+    padding: 1.5rem;
+}
+
+.product-card h3,
+.module-card h3,
+.edition-card h3 {
+    margin: 0 0 .7rem;
+    font-size: 1.3rem;
+}
+
+.product-card p,
+.module-card p {
+    margin-bottom: 0;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin-top: 2rem;
+}
+
+.module-card h3 {
+    color: #9ecaff;
+}
+
+.planned-note {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.safety-statement {
+    border-left: 3px solid var(--blue);
+    background: var(--panel);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    border-radius: 0 .6rem .6rem 0;
+}
+
+.safety-statement strong {
+    font-size: 1.25rem;
+}
+
+.landing-footer {
+    position: static;
+    margin-top: 1rem;
+    padding: 1.8rem;
+}
+
+.demo-pending {
+    opacity: .65;
+    cursor: default;
+}
+
+.landing a:focus-visible,
+.site-header a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+@media (max-width: 820px) {
+    .module-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .landing {
+        width: calc(100% - 2rem);
+    }
+
+    .landing-hero-v2 {
+        padding-top: 3rem;
+    }
+
+    .landing-section {
+        padding: 3rem 0;
+    }
+
+    .product-grid,
+    .module-grid,
+    .edition-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hero-identity {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+}
+
+.hero-identity h1 {
+    text-align: left;
+    margin: 0;
+}
+
+.hero-brand-logo {
+    width: clamp(120px, 15vw, 180px);
+    height: auto;
+    border-radius: 1rem;
+    filter: drop-shadow(0 0 30px #3fa9f540);
+}
+
+@media (max-width: 600px) {
+    .hero-identity {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .hero-identity h1 {
+        text-align: center;
+    }
+}
+
+.landing-contact {
+    max-width: 760px;
+    margin: 2rem auto 0;
+}
+
+.landing-contact input,
+.landing-contact textarea {
+    width: 100%;
+}
+
+.module-art {
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 1;
+    margin: 0 auto 1.25rem;
+    background-image: url("assets/roadmap-modules.png");
+    background-size: 300% 200%;
+    background-repeat: no-repeat;
+    border-radius: .5rem;
+}
+
+.module-art.smart-import {
+    background-position: 0% 0%;
+}
+
+.module-art.multi-library {
+    background-position: 50% 0%;
+}
+
+.module-art.radio {
+    background-position: 100% 0%;
+}
+
+.module-art.connect {
+    background-position: 0% 100%;
+}
+
+.module-art.drive {
+    background-position: 50% 100%;
+}
+
+.module-card {
+    text-align: center;
+}
+
+/* Preserve Pedro's palette over Bootstrap defaults */
+body {
+    color: var(--text);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Smaller screenshot previews */
+
+.hero-workstation {
+    max-width: 650px;
+}
+
+.product-card > a {
+    display: block;
+    margin: 1.25rem auto 0;
+    max-width: 320px;
+    width: calc(100% - 2rem);
+}
+
+.hero-workstation a,
+.product-card > a {
+    cursor: zoom-in;
+}
+
+.hero-workstation img,
+.product-card img {
+    transition: transform .25s ease,
+                box-shadow .25s ease;
+}
+
+.hero-workstation a:hover img,
+.product-card > a:hover img {
+    transform: scale(1.025);
+    box-shadow: 0 0 25px #3fa9f533;
+}
+
+/* Full-size screenshot viewer */
+
+.screenshot-modal {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.screenshot-modal .modal-header {
+    border-bottom-color: var(--border);
+}
+
+#screenshotImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 80vh;
+    object-fit: contain;
+}
+
+/* Card interaction */
+
+.module-card,
+.product-card,
+.edition-card {
+    transition: transform .25s ease,
+                border-color .25s ease,
+                box-shadow .25s ease;
+}
+
+.module-card:hover,
+.product-card:hover,
+.edition-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+    box-shadow: 0 12px 30px #0005;
+}
+
+/* Scroll reveal */
+
+@keyframes pedro-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal-in {
+    animation: pedro-reveal .65s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal-in {
+        animation: none;
+    }
+
+    .module-card,
+    .product-card,
+    .edition-card,
+    .hero-workstation img,
+    .product-card img {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+
+/* Operation Miau — digital kitten */
+
+.miau-digital-cat {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 64px;
+    height: 64px;
+    image-rendering: pixelated;
+    pointer-events: none;
+    z-index: 2100;
+    filter: drop-shadow(0 3px 5px #0008);
+}
+
+.miau-dismiss {
+    position: fixed;
+    z-index: 2090;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--blue);
+    border-radius: .6rem;
+    padding: .7rem 1.2rem;
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 20px #0006;
+}
+
+.miau-dismiss:hover,
+.miau-dismiss:focus-visible {
+    background: var(--raised);
+}
