@@ -1,0 +1,44 @@
+/* Pricing page: extends the existing Pedro Organiza visual system. */
+.pricing { width: min(1180px, calc(100% - 3rem)); margin: auto; }
+.pricing-hero { text-align:center; padding:4.1rem 0 2.6rem; }
+.pricing-hero h1 { font-size:clamp(2.6rem,6vw,4.9rem); line-height:1.08; letter-spacing:-.06em; margin:0; }
+.pricing-hero h1 span { color:var(--blue); background:var(--brand); background-clip:text; -webkit-text-fill-color:transparent; }
+.pricing-hero .lede { max-width:52rem; margin:1.2rem auto 0; }
+.pricing-notice { display:inline-flex; align-items:center; gap:.55rem; margin:1.5rem 0 0; padding:.55rem .8rem; border:1px solid var(--border); border-radius:.45rem; color:var(--soft); font-size:.88rem; background:var(--panel); }
+.pricing-notice::before { content:""; width:.55rem;height:.55rem;background:var(--orange);border-radius:50%;flex:none; }
+.pricing-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; align-items:stretch; }
+.price-card { position:relative; background:var(--panel); border:1px solid var(--border); border-radius:.7rem; padding:1.4rem; display:flex; flex-direction:column; min-width:0; }
+.price-card.featured { border-color:var(--blue); background:linear-gradient(145deg,#202443,var(--panel) 65%); box-shadow:0 0 25px #3fa9f51c; }
+.price-tag { min-height:2.15rem; margin-bottom:.4rem; color:var(--soft); font-size:.74rem; font-weight:750; letter-spacing:.06em; text-transform:uppercase; }
+.featured .price-tag { color:#ffda81; }
+.price-card h2 { font-size:1.26rem; margin:0; letter-spacing:-.025em; overflow-wrap:anywhere; }
+.price-amount { display:block; font-size:clamp(1.75rem,3.2vw,2.7rem); line-height:1.1; font-weight:800; letter-spacing:-.05em; margin:.8rem 0 .3rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.price-period { color:var(--soft); font-size:.85rem; min-height:2.5rem; }
+.price-summary { color:var(--soft); margin:.8rem 0 1rem; font-size:.94rem; min-height:4.5rem; }
+.price-features { list-style:none; margin:0 0 1.35rem; padding:1rem 0 0; border-top:1px solid var(--border); font-size:.9rem; color:var(--soft); }
+.price-features li { display:grid; grid-template-columns:1rem minmax(0,1fr); gap:.43rem; align-items:baseline; margin:.65rem 0; }
+.price-features li::before { content:"✓"; color:var(--blue); font-weight:800; }
+.price-card .button,.price-pending { margin-top:auto; }
+.price-pending { display:block; padding:.75rem .5rem; color:var(--muted); font-size:.86rem; border:1px solid var(--border); text-align:center; border-radius:.45rem; }
+.pricing-note { color:var(--soft); font-size:.9rem; margin:1rem 0 0; line-height:1.7; }
+.pricing .landing-section { margin-top:3rem; padding:3rem 0; }
+.module-pricing { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.5rem 0; }
+.module-price { display:flex; justify-content:space-between; align-items:center; gap:1rem; background:var(--panel); border:1px solid var(--border); border-radius:.6rem; padding:1rem 1.2rem; }
+.module-price h3 { font-size:1rem; margin:0 0 .25rem; color:var(--text); }
+.module-price p { font-size:.85rem; line-height:1.45; margin:0; color:var(--muted); }
+.module-price strong { color:var(--soft); white-space:nowrap; font-size:1.02rem; }
+.bundle { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; border:1px solid var(--border); background:linear-gradient(120deg,var(--raised),var(--panel)); border-radius:.7rem; padding:1.4rem 1.5rem; }
+.bundle h3 { margin:0 0 .4rem; font-size:1.2rem; }
+.bundle p { margin:0; font-size:.92rem; }
+.bundle .price-amount { font-size:2rem; margin:0; }
+.bundle-price { text-align:right; flex:none; }
+.bundle-price small { color:var(--soft); }
+.pricing-faq { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; margin:1.4rem 0; }
+.pricing-faq article { border-top:1px solid var(--border); padding:1rem 0; }
+.pricing-faq h3 { font-size:1.1rem; margin:0 0 .5rem; }
+.pricing-faq p { font-size:.93rem; margin:0; }
+.pricing .actions { justify-content:center; margin:1.4rem 0 0; }
+.pricing a:focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
+.pricing-footer { position:static; margin-top:1rem; padding:1.8rem; }
+@media(max-width:1050px) {.pricing-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.price-summary { min-height:0; }.price-period { min-height:0; }}
+@media(max-width:600px) {.pricing { width:calc(100% - 2rem); }.pricing-hero { padding:2.9rem 0 2rem; }.pricing-grid,.module-pricing,.pricing-faq { grid-template-columns:1fr; }.price-card { padding:1.2rem; }.price-tag { min-height:0; }.bundle { align-items:flex-start; flex-direction:column; }.bundle-price { text-align:left; }.pricing .landing-section { padding:2rem 0; margin-top:2rem; }.price-amount { font-size:2.45rem; }}

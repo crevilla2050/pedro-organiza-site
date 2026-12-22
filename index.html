@@ -17,7 +17,7 @@
 
 <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header pricing-enabled">
     <a class="brand" href="index.html" data-home-link>
         <img src="assets/logo_web.png" width="48" height="48" alt="">
         <span><b>Pedro</b> Organiza</span>
@@ -28,10 +28,12 @@
         <a href="#interface" data-i18n="nav_workstation">Workstation</a>
         <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
         <a href="#license" data-i18n="nav_license">License</a>
+        <a href="pricing.html" data-pricing-link data-i18n="nav_pricing">Pricing</a>
         <a href="contact.html" data-contact-link data-i18n="nav_contact">Contact</a>
     </nav>
 
     <nav class="languages" aria-label="Language" data-i18n-aria-label="nav_language_label">
+        <a class="pricing-mobile" href="pricing.html" data-pricing-link data-i18n="nav_pricing">Pricing</a>
         <a class="contact-mobile" href="contact.html" data-contact-link data-i18n="nav_contact">Contact</a>
         <a href="index.html?lang=en" lang="en" data-language="en" aria-current="page">EN</a>
         <a href="index.html?lang=es" lang="es" data-language="es">ES</a>
@@ -286,9 +288,14 @@
                     The commercial graphical interface for music catalog
                     management, editing, playback and supported file workflows.
                 </p>
-                <a class="button secondary" href="contact.html" data-contact-link data-i18n="contact_cta">
-                    Contact us
-                </a>
+                <div class="actions">
+                    <a class="button primary" href="pricing.html" data-pricing-link data-i18n="pricing_cta">
+                        View pricing
+                    </a>
+                    <a class="button secondary" href="contact.html" data-contact-link data-i18n="contact_cta">
+                        Contact us
+                    </a>
+                </div>
             </article>
 
         </div>
@@ -326,7 +333,7 @@
         </p>
 
         <div class="landing-contact">
-            <section class="contact-card" aria-labelledby="form-title"><h2 id="form-title" data-i18n="form_title">Send a message</h2><p class="notice" data-i18n="form_notice">The contact form is being prepared. Please email us directly for now.</p><form><fieldset disabled><label for="name" data-i18n="form_name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Your name" required data-i18n-placeholder="placeholder_name"><label for="email" data-i18n="form_email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required data-i18n-placeholder="placeholder_email"><label for="subject" data-i18n="form_subject">Subject</label><input id="subject" name="subject" maxlength="200" placeholder="What would you like to discuss?" required data-i18n-placeholder="placeholder_subject"><label for="message" data-i18n="form_message">Message</label><textarea id="message" name="message" maxlength="5000" placeholder="Tell us what’s on your mind" required data-i18n-placeholder="placeholder_message"></textarea><p data-i18n="form_verification">Verification will be available when the form is activated.</p><button class="button primary" type="button" disabled data-i18n="form_submit">Send message</button></fieldset></form><p class="privacy" data-i18n="form_privacy">We use your information only to deliver and respond to your inquiry. We do not subscribe you to marketing emails.</p></section>
+            <section class="contact-card" aria-labelledby="form-title"><h2 id="form-title" data-i18n="form_title">Send a message</h2><p class="notice" data-i18n="form_notice">This form is protected by reCAPTCHA.</p><form data-contact-form method="post" action="/api/contact"><fieldset><label for="name" data-i18n="form_name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Your name" required data-i18n-placeholder="placeholder_name"><label for="email" data-i18n="form_email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required data-i18n-placeholder="placeholder_email"><label for="subject" data-i18n="form_subject">Subject</label><input id="subject" name="subject" maxlength="200" placeholder="What would you like to discuss?" required data-i18n-placeholder="placeholder_subject"><label for="message" data-i18n="form_message">Message</label><textarea id="message" name="message" maxlength="5000" placeholder="Tell us what’s on your mind" required data-i18n-placeholder="placeholder_message"></textarea><p data-i18n="form_verification">Verification is provided by Google.</p><button class="button primary" type="submit" disabled data-i18n="form_submit">Send message</button><div class="contact-honeypot" aria-hidden="true"><label for="website">Your website (leave blank)</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div><p data-contact-status role="status" aria-live="polite"></p><p class="captcha-legal"><span data-i18n="captcha_before">This site is protected by reCAPTCHA and the Google</span> <a href="https://policies.google.com/privacy" data-i18n="captcha_privacy">Privacy Policy</a> <span data-i18n="captcha_and">and</span> <a href="https://policies.google.com/terms" data-i18n="captcha_terms">Terms of Service</a> <span data-i18n="captcha_after">apply.</span></p><noscript><p>JavaScript is required; you can also email us directly.</p></noscript></fieldset></form><p class="privacy" data-i18n="form_privacy">We use your information only to deliver and respond to your inquiry. We do not subscribe you to marketing emails.</p></section>
         </div>
     </section>
 
@@ -362,5 +369,5 @@
 <script src="landing.js"></script>
 
 <script type="module" src="i18n/index.js"></script>
-</body>
+<script defer src="contact.js"></script></body>
 </html>
