@@ -1,10 +1,10 @@
 // English text is the canonical fallback in index.html.
 // To add a language, add its dictionary and an entry here.
 const languages = {
-    en: { label: "EN", name: "English", contact: "contact.html" },
-    es: { label: "ES", name: "Español", contact: "contact-es.html",
+    en: { label: "EN", name: "English", contact: "contact.html", pricing: "pricing.html" },
+    es: { label: "ES", name: "Español", contact: "contact-es.html", pricing: "pricing-es.html",
           load: () => import("./es.js") },
-    de: { label: "DE", name: "Deutsch", contact: "contact-de.html",
+    de: { label: "DE", name: "Deutsch", contact: "contact-de.html", pricing: "pricing-de.html",
           load: () => import("./de.js") },
 };
 
@@ -50,6 +50,10 @@ function updateNavigation(code) {
 
     document.querySelectorAll("[data-contact-link]").forEach(link => {
         link.href = languages[code].contact || "#contact";
+    });
+
+    document.querySelectorAll("[data-pricing-link]").forEach(link => {
+        link.href = languages[code].pricing || "pricing.html";
     });
 }
 
