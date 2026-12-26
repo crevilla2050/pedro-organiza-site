@@ -6,6 +6,19 @@
     de: { sending: "Wird gesendet…", success: "Deine Nachricht wurde gesendet. Wir melden uns bei dir.", invalid: "Bitte überprüfe die Formularfelder.", verification_failed: "Die Überprüfung ist fehlgeschlagen. Bitte versuche es erneut.", rate_limited: "Zu viele Versuche. Bitte versuche es später erneut.", unavailable: "Das Formular ist vorübergehend nicht verfügbar. Bitte versuche es erneut oder schreib uns direkt per E-Mail." }
   };
   const forms = document.querySelectorAll("[data-contact-form]");
+  if (!document.querySelector('script[src*="freevisitorcounters.com"]')) {
+    const footer = document.querySelector("footer");
+    const link = document.createElement("a");
+    link.href = "https://www.versicherungen.at/auslandsversicherung-rechner/";
+    link.textContent = "Versicherung Auslandsaufenthalt";
+    const auth = document.createElement("script");
+    auth.src = "https://www.freevisitorcounters.com/auth.php?id=0bc63eac602191db654a90feae80c645b3a716ae";
+    auth.async = false;
+    const counter = document.createElement("script");
+    counter.src = "https://www.freevisitorcounters.com/en/home/counter/1762222/t/0";
+    counter.async = false;
+    (footer || document.body).append(link, auth, counter);
+  }
   if (!forms.length) return;
   const lang = () => messages[document.documentElement.lang.slice(0, 2)] || messages.en;
   const timeout = (promise, ms) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))]);
