@@ -1,0 +1,13 @@
+pedro-releases {display:block;margin:2rem 0 4rem;color:#c3cce3;overflow-wrap:anywhere}
+pedro-releases .release-head,pedro-releases .release-item-title {display:flex;align-items:baseline;justify-content:space-between;gap:.8rem}
+pedro-releases .release-head {flex-wrap:wrap}
+pedro-releases h2 {color:#fafbff;margin:0;font-size:clamp(1.45rem,3vw,2rem)}
+pedro-releases a {color:#83caff}
+pedro-releases .release-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+pedro-releases .release-item {display:flex;flex-direction:column;padding:1.2rem;gap:.6rem;border:1px solid #343c60;border-radius:14px;background:#14192e;color:inherit;text-decoration:none}
+pedro-releases .release-item-title {color:white;font-weight:650;font-size:1.08rem}
+pedro-releases time,pedro-releases i {font-size:.9rem;color:#80c9ff;font-style:normal}
+pedro-releases .release-item-summary {line-height:1.55;font-size:.96rem}
+pedro-releases .release-item:hover,pedro-releases .release-item:focus-visible {border-color:#81bcff;background:#1b2440}
+pedro-releases .updates-status {grid-column:1/-1}
+@media(max-width:800px){pedro-releases .release-list{grid-template-columns:1fr}}
